@@ -1,0 +1,6 @@
+/data/*
+!/data/online_retail.zip
+/.venv/
+/.ipynb_checkpoints/
+__pycache__/
+*.pyc

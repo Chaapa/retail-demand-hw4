@@ -1,0 +1,47 @@
+{
+  "start": "2010-12-01",
+  "validation_start": "2011-09-02",
+  "test_start": "2011-10-14",
+  "test_end": "2011-12-09",
+  "context": 56,
+  "horizon": 14,
+  "season": 7,
+  "min_history": 84,
+  "min_selling_days": 8,
+  "activity_cutoffs": [0.10, 0.30],
+  "summary_windows": [7, 28, 56],
+  "train_stride": 3,
+  "quantiles": [0.10, 0.50, 0.90],
+  "batch_size": 1024,
+  "learning_rate": 0.0015,
+  "weight_decay": 0.0001,
+  "seed": 42,
+  "threads": 4,
+  "models": {
+    "mlp": {
+      "max_epochs": 18,
+      "patience": 5,
+      "candidates": [
+        {"width": 64, "dropout": 0.05},
+        {"width": 128, "dropout": 0.10}
+      ]
+    },
+    "gru": {
+      "max_epochs": 12,
+      "patience": 4,
+      "candidates": [
+        {"width": 24, "dropout": 0.05},
+        {"width": 40, "dropout": 0.10}
+      ]
+    }
+  },
+  "autoregressive": {
+    "width": 24,
+    "train_stride": 5,
+    "max_epochs": 10,
+    "patience": 3,
+    "likelihoods": ["NB", "ZINB"],
+    "sample_paths": 128,
+    "sample_batch_size": 96
+  }
+}
